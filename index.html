@@ -82,29 +82,31 @@
 
     <!-- ============ 2. PORTADA ============ -->
     <section class="portada" id="inicio">
-      <div class="contenedor">
-        <div class="portada__rejilla">
-          <div>
-            <h1 class="portada__titulo">Enderezado y pintura de carros en Ciudad de Guatemala</h1>
-            <p class="portada__texto">Reparamos golpes, pintamos y pulimos tu carro. Te damos la cotización por escrito antes de empezar.</p>
-            <div class="portada__acciones">
-              <a class="boton boton--principal" href="#cotizar">Pedir cotización</a>
-              <a class="boton" href="https://wa.me/50255550187?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20de%20carrocer%C3%ADa%20o%20pintura.">Escribir por WhatsApp</a>
-            </div>
-          </div>
-          <!-- CAMBIAR FOTO: reemplaza img/portada-pintura-01.webp y ajusta width/height al tamaño real -->
-          <div class="portada__foto">
-            <img src="img/portada-pintura-01.webp" width="1000" height="667"
-                 alt="Pintor con overol y respirador aplicando pintura con pistola a un carro blanco">
+      <div class="portada__rejilla">
+        <div class="portada__panel">
+          <h1 class="portada__titulo">Enderezado y pintura de carros en Ciudad de Guatemala</h1>
+          <p class="portada__texto">Reparamos golpes, pintamos y pulimos tu carro. Te damos la cotización por escrito antes de empezar.</p>
+          <div class="portada__acciones">
+            <a class="boton boton--principal" href="#cotizar">Pedir cotización</a>
+            <a class="boton boton--claro" href="https://wa.me/50255550187?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20de%20carrocer%C3%ADa%20o%20pintura.">Escribir por WhatsApp</a>
           </div>
         </div>
+        <!-- CAMBIAR FOTO: reemplaza img/portada-pintura-01.webp y ajusta width/height al tamaño real -->
+        <div class="portada__foto">
+          <img src="img/portada-pintura-01.webp" width="1000" height="667"
+               alt="Pintor con overol y respirador aplicando pintura con pistola a un carro blanco">
+        </div>
+      </div>
 
-        <!-- CAMBIAR: cifras de la portada (son [EJEMPLO]) -->
-        <ul class="cifras">
-          <li><span class="cifra__numero">15 años</span><span class="cifra__texto">de experiencia <span class="ejemplo">[EJEMPLO]</span></span></li>
-          <li><span class="cifra__numero">12 meses</span><span class="cifra__texto">de garantía en pintura <span class="ejemplo">[EJEMPLO]</span></span></li>
-          <li><span class="cifra__numero">Lun a sáb</span><span class="cifra__texto">en Zona 12 <span class="ejemplo">[EJEMPLO]</span></span></li>
-        </ul>
+      <!-- CAMBIAR: cifras de la portada (son [EJEMPLO]) -->
+      <div class="franja">
+        <div class="contenedor">
+          <ul class="cifras">
+            <li><span class="cifra__numero">15 años</span><span class="cifra__texto">de experiencia <span class="ejemplo">[EJEMPLO]</span></span></li>
+            <li><span class="cifra__numero">12 meses</span><span class="cifra__texto">de garantía en pintura <span class="ejemplo">[EJEMPLO]</span></span></li>
+            <li><span class="cifra__numero">Lun a sáb</span><span class="cifra__texto">en Zona 12 <span class="ejemplo">[EJEMPLO]</span></span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -226,13 +228,11 @@
             <figcaption class="resultado__pie">Pintura desgastada y capa de pintura vieja levantada en el cofre.</figcaption>
           </figure>
 
-          <!-- CAMBIAR FOTO: esta es una ilustración de práctica. Cuando tengas la foto real del "después",
-               cambia el archivo en src y el texto alternativo. -->
-          <figure class="resultado resultado--despues revelar">
+          <!-- CAMBIAR FOTO: este recuadro es un espacio vacío. Cuando tengas la foto real del "después",
+               cámbialo por: <img src="img/tu-foto.jpg" width="399" height="501" loading="lazy" alt="..."> -->
+          <figure class="resultado revelar">
             <p class="resultado__etiqueta">Después</p>
-            <img src="img/despues-capo-ejemplo.jpg" width="399" height="501" loading="lazy"
-                 alt="El mismo carro rojo, con el cofre y la salpicadera repintados en rojo parejo, después de la reparación">
-            <figcaption class="resultado__pie">Cofre y salpicadera con pintura roja pareja. <span class="ejemplo">[EJEMPLO]</span></figcaption>
+            <div class="espacio-foto">Aquí va la foto del carro terminado. <span class="ejemplo">[EJEMPLO]</span></div>
           </figure>
         </div>
 
@@ -332,11 +332,17 @@
     </section>
 
     <!-- ============ 9. COTIZACIÓN ============ -->
-    <section class="seccion" id="cotizar" aria-labelledby="t-cotizar">
+    <section class="seccion oscuro" id="cotizar" aria-labelledby="t-cotizar">
       <div class="contenedor cotizar__rejilla">
         <div class="revelar">
           <h2 class="titulo-seccion" id="t-cotizar">Pide tu cotización</h2>
           <p class="intro">Cuéntanos qué necesita tu carro. Te damos la cotización por escrito antes de empezar.</p>
+
+          <figure class="apoyo">
+            <blockquote class="apoyo__cita">“Nos dieron la cotización por escrito antes de empezar.”</blockquote>
+            <figcaption class="apoyo__autor">Mynor R., encargado de una distribuidora <span class="ejemplo">[EJEMPLO]</span></figcaption>
+          </figure>
+          <p class="apoyo__foto">Si puedes, manda una foto del golpe por <a href="https://wa.me/50255550187?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20de%20carrocer%C3%ADa%20o%20pintura.">WhatsApp</a>. Ayuda a cotizar con más detalle.</p>
         </div>
 
         <!-- Este formulario no guarda datos: js/main.js arma el mensaje y abre WhatsApp -->

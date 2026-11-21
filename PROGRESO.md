@@ -4,7 +4,7 @@
 
 ## Dónde quedamos
 
-La página está completa y funcionando (10 secciones, versión de escritorio y de celular), ahora con el logo del taller y secciones plegables en celular. Git queda limpio al cerrar la sesión. Los puntos de restauración están en `git log`; el último trae los colores negros del logo y las cifras de celular más pequeñas.
+La página está completa y funcionando (10 secciones, versión de escritorio y de celular), con el logo del taller, secciones plegables en celular y, desde hoy, un rediseño visual más marcado (portada con foto grande, franja roja de cifras y Cotización en negro). Git queda limpio al cerrar la sesión. Los puntos de restauración están en `git log`; el último trae las mejoras visuales de la etapa 14.
 
 ## Etapas terminadas
 
@@ -24,6 +24,17 @@ La página está completa y funcionando (10 secciones, versión de escritorio y 
 
 13. Skills de ayuda copiados de otro proyecto (`Plataforma_Estudiantil`, tal como estaban, con su licencia) a `.claude/skills/`: `seo-audit`, `schema`, `copy-editing`, `cro`, `awesome-accessibility-audit` y `animation-performance`. Son solo consejos en texto: no instalan ni descargan nada. No cambian las reglas de `CLAUDE.md` (estilo sobrio, sin degradados ni neón, datos [EJEMPLO]).
 
+14. Mejoras visuales con la skill `frontend-design` (revisadas por capturas, aprobadas por el usuario):
+    - Alineaciones: se quitó la sangría de "Cómo trabajamos", el escalón de "Después" y la escalera de Opiniones. El único desfase intencional que queda es el de "Por qué elegirnos" (cuyas cifras ahora se ajustan al ancho para caber en una línea).
+    - Resultados: la foto "Después" retocada se cambió por un recuadro neutro punteado [EJEMPLO]. El archivo `img/despues-capo-ejemplo.jpg` quedó sin usar (no se borró).
+    - Portada: bloque negro unido a la barra, con el título en blanco, y foto grande a la derecha hasta el borde (en celular, texto arriba y foto abajo).
+    - Cifras de la portada: franja de rojo pleno con letras blancas (siguen las 3 en fila).
+    - Servicios: foto más grande (columnas 6/5) y fija mientras se lee la lista, solo en computadora.
+    - Cotización: fondo negro, con una opinión [EJEMPLO] y la línea "manda una foto por WhatsApp" junto al formulario. Línea fina entre Cotización y el pie.
+    - Fondos claros pasados a gris cálido (`--color-papel` `#f3f2f0`, `--color-papel-2` `#e6e4e1`, `--color-linea` `#cfcdc9`).
+    - Se decidió dejar el rojo (no el dorado) en botones y números.
+    - Esta revisión se hizo leyendo el código y las capturas del usuario: la extensión de Chrome no estaba conectada, así que no se verificó en pantalla por cuenta propia.
+
 ## Decisiones de hoy
 
 - Usar el logo JG en la barra superior.
@@ -36,18 +47,19 @@ La página está completa y funcionando (10 secciones, versión de escritorio y 
 
 - La foto del "después" en Resultados ya existe (cofre con pintura roja) y el mapa de Ubicación ya muestra la Zona 12 de Google. Ambos siguen marcados [EJEMPLO]: falta la foto real del trabajo y el mapa con la dirección real del taller.
 - **Nombre del taller:** la página dice "Taller Web" y el logo dice "JG". Falta decidir si se deja así, si el logo va solo o si se cambia el nombre.
-- **Dorado del logo:** los botones y detalles siguen en rojo. Se propuso pasarlos al dorado del logo (con texto negro en los botones). Sin decidir.
-- **Fondos claros:** tienen un leve tono verdoso (`#f2f4f3`, `#e4e8e7`). Se propuso pasarlos a un gris cálido casi blanco. Sin decidir.
+- **Revisar el rediseño en pantalla:** mirar en computadora y celular la portada nueva (el título puede quedar en 4 líneas en pantallas medianas) y la franja roja (si el rojo pleno resulta fuerte, oscurecerlo o hacerla más delgada).
+- **Propuestas aún sin aplicar** (de las revisiones de accesibilidad y conversión): enlazar el aviso de error del formulario con su campo (`aria-describedby`), dejar el logo sin texto alternativo porque el nombre ya está al lado, botón "Llamar" en celular, sección de preguntas frecuentes (solo con datos [EJEMPLO]), mover "Resultados" justo después de Servicios, campo opcional "Marca y año del carro". Opciones de diseño no aplicadas: títulos gigantes y antes/después deslizable (esta última necesita una foto real del "después").
+- **Archivo sin usar:** `img/despues-capo-ejemplo.jpg` (y su `.svg`). Borrarlos requiere aprobación del usuario.
 - **GitHub:** los puntos de restauración nuevos no se han subido al repositorio `uniformes`. El `git push` falló por falta de credenciales en la terminal. Hacerlo desde VS Code (Sincronizar cambios) o con `git push origin main` en tu terminal.
 - Todos los datos siguen siendo de práctica [EJEMPLO]: teléfonos, dirección, horario, opiniones y cifras.
 - Los números de ejemplo tienen formato real de Guatemala: el botón de WhatsApp y el formulario abren un chat con ese número. Para probar el formulario, usar un número propio en `NUMERO_WHATSAPP` (`js/main.js`).
 
 ## Siguiente paso para mañana
 
-Decidir el nombre del taller (Taller Web o JG), si se usa el dorado del logo en lugar del rojo y si se cambian los fondos claros. Después, revisar en el celular real los botones plegables.
+Decidir el nombre del taller (Taller Web o JG). Revisar el rediseño de hoy en computadora y en el celular real (incluidos los botones plegables) y elegir cuáles de las propuestas pendientes aplicar.
 
 ## Para retomar
 
-- Servidor para ver la página en Chrome: desde la carpeta `taller_web`, `python3 -m http.server 8765` y abrir `http://127.0.0.1:8765/index.html`.
+- Servidor para ver la página: desde la carpeta `taller_web`, `python3 -m http.server 8010` y abrir `http://localhost:8010`. El puerto 8000 lo usa otro proyecto (Uniformes Eli), así que no usarlo. Si no se ven los cambios, recargar sin caché con `Ctrl + Shift + R`.
 - Archivos de la página: `index.html`, `css/estilos.css`, `js/main.js`.
 - Botones plegables: se marcan con `data-plegable="nombre"` en `index.html`. El código está en la sección 4 de `js/main.js` y el estilo en la 13b de `css/estilos.css`.

@@ -11,12 +11,12 @@
   /* COLORES: cambia el valor (#xxxxxx) y se actualiza toda la página */
   --color-negro: #010101;        /* fondos oscuros: mismo negro del logo del taller */
   --color-tinta: #141414;        /* texto principal (negro suave) */
-  --color-papel: #f2f4f3;        /* fondo claro de la página */
-  --color-papel-2: #e4e8e7;      /* fondo claro alterno (sección ubicación) */
+  --color-papel: #f3f2f0;        /* fondo claro de la página (gris cálido casi blanco) */
+  --color-papel-2: #e6e4e1;      /* fondo claro alterno (secciones proceso y ubicación) */
   --color-acento: #a8231b;       /* rojo para botones y detalles */
   --color-acento-oscuro: #861a14;/* rojo al pasar el mouse */
   --color-acero: #5a5a5a;        /* texto secundario (gris neutro) */
-  --color-linea: #c9d0d2;        /* líneas finas */
+  --color-linea: #cfcdc9;        /* líneas finas (gris cálido) */
   --color-blanco: #ffffff;
   --color-tinta-suave: #bcbcbc;  /* texto secundario sobre fondo oscuro */
   --color-linea-barra: #2e2e2e;  /* líneas finas dentro de la barra superior */
@@ -65,6 +65,7 @@ a { color: inherit; }
   outline-offset: 3px;
 }
 .oscuro :focus-visible,
+.portada__panel :focus-visible,
 .pie :focus-visible,
 .barra :focus-visible { outline-color: var(--color-blanco); }
 
@@ -282,9 +283,17 @@ a { color: inherit; }
 /* ---------------------------------------------------------------------
    5. PORTADA
    --------------------------------------------------------------------- */
-.portada { padding-block: clamp(3rem, 8vw, 6rem) 0; }
+/* Portada: bloque negro con el título + foto grande que llega al borde.
+   Debajo, una franja de color rojo pleno con las cifras. Sin degradados. */
+.portada { background: var(--color-negro); }
 
-.portada__rejilla { display: grid; gap: 2.5rem; }
+.portada__rejilla { display: grid; }
+
+.portada__panel {
+  padding: clamp(2.5rem, 7vw, 5rem) var(--margen);
+  background: var(--color-negro);
+  color: var(--color-papel);
+}
 
 .portada__titulo {
   font-weight: 800;
@@ -305,16 +314,23 @@ a { color: inherit; }
 
 .portada__foto img {
   width: 100%;
-  max-width: 35rem; /* la foto original mide 1000 px; aquí se muestra más chica */
+  height: 100%;
+  aspect-ratio: 3 / 2;       /* celular: la foto ocupa todo el ancho */
+  object-fit: cover;
 }
+
+/* Franja roja con las cifras de la portada */
+.franja {
+  padding-block: 1.75rem;
+  background: var(--color-acento);
+  color: var(--color-blanco);
+}
+.franja .ejemplo { color: var(--color-blanco); }
 
 /* Cifras de la portada */
 .cifras {
   display: grid;
   gap: 1rem;                 /* celular: más compacto; en 40 rem o más vuelve a 1.75rem */
-  margin-top: clamp(3.5rem, 9vw, 6rem);
-  padding-block: 1.5rem;
-  border-top: 2px solid var(--color-tinta);
 }
 .cifra__numero {
   display: block;
@@ -324,7 +340,7 @@ a { color: inherit; }
   line-height: .95;
   letter-spacing: -.02em;
 }
-.cifra__texto { display: block; margin-top: .4rem; color: var(--color-acero); }
+.cifra__texto { display: block; margin-top: .4rem; color: var(--color-blanco); }
 
 /* ---------------------------------------------------------------------
    6. SERVICIOS
@@ -515,10 +531,27 @@ a { color: inherit; }
 .formulario__nota { font-size: .95rem; color: var(--color-acero); }
 .formulario .boton { justify-self: start; }
 
+/* Apoyo junto al formulario: una opinión y la invitación a mandar foto */
+.apoyo { max-width: 24rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-linea); }
+.apoyo__cita { font-weight: 600; font-stretch: 105%; font-size: 1.2rem; line-height: 1.35; }
+.apoyo__autor { margin-top: .6rem; font-size: .95rem; color: var(--color-acero); }
+.apoyo__foto { max-width: 24rem; margin-top: 1.5rem; color: var(--color-acero); }
+.apoyo__foto a { font-weight: 700; color: var(--color-tinta); text-underline-offset: .2em; }
+.apoyo__foto a:hover { color: var(--color-acento); }
+
+/* Cotización sobre fondo negro: textos y avisos claros para que se lean bien */
+.oscuro .formulario__nota { color: var(--color-tinta-suave); }
+.oscuro .formulario__error { color: #f0a8a2; }  /* rojo claro: el rojo normal casi no se lee sobre negro */
+.oscuro .apoyo { border-top-color: var(--color-linea-oscura); }
+.oscuro .apoyo__autor,
+.oscuro .apoyo__foto { color: var(--color-tinta-suave); }
+.oscuro .apoyo__foto a { color: var(--color-papel); }
+.oscuro .apoyo__foto a:hover { color: var(--color-tinta-suave); }
+
 /* ---------------------------------------------------------------------
    13. PIE DE PÁGINA
    --------------------------------------------------------------------- */
-.pie { padding-block: 4rem 2.5rem; background: var(--color-negro); color: var(--color-papel); }
+.pie { padding-block: 4rem 2.5rem; background: var(--color-negro); color: var(--color-papel); border-top: 1px solid var(--color-linea-oscura); }
 .pie__rejilla { display: grid; gap: 2.5rem; }
 .pie__marca {
   font-weight: 800;
@@ -582,10 +615,10 @@ a { color: inherit; }
   .solo-grande { display: inline; }
   .barra__interior { gap: .75rem; }
   .barra__whatsapp { padding: .4rem 1rem; font-size: .95rem; }
-  .cifras { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.75rem; padding-block: 2rem; }
+  .franja { padding-block: 2.25rem; }
+  .cifras { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.75rem; }
   .cifra__numero { font-size: clamp(3.25rem, 11vw, 5.5rem); }
   .resultados__rejilla { grid-template-columns: 1fr 1fr; align-items: start; }
-  .resultado--despues { margin-top: 4rem; }  /* ritmo asimétrico */
   .pie__rejilla { grid-template-columns: 1.2fr 1fr 1fr; }
 }
 
@@ -610,16 +643,19 @@ a { color: inherit; }
   .barra__menu { margin-right: auto; }
   .barra__whatsapp { margin-left: 1.5rem; }
 
-  /* Portada: texto a la izquierda, foto más chica y bajada a la derecha */
-  .portada__rejilla {
-    grid-template-columns: 7fr 5fr;
-    gap: 4rem;
-    align-items: end;
+  /* Portada: bloque negro a la izquierda (alineado con el resto de la página)
+     y foto grande a la derecha, hasta el borde de la pantalla */
+  .portada__rejilla { grid-template-columns: 6fr 5fr; min-height: 36rem; }
+  .portada__panel {
+    display: grid;
+    align-content: center;
+    padding-left: max(var(--margen), calc((100vw - var(--ancho-max)) / 2 + var(--margen)));
+    padding-right: 3rem;
   }
-  .portada__foto { padding-bottom: .5rem; }
+  .portada__foto img { aspect-ratio: auto; }
 
-  /* Servicios: títulos y foto a la izquierda, lista a la derecha */
-  .servicios__rejilla { grid-template-columns: 5fr 6fr; gap: 6rem; }
+  /* Servicios: títulos y foto (ahora más grande) a la izquierda, lista a la derecha */
+  .servicios__rejilla { grid-template-columns: 6fr 5fr; gap: 4rem; }
   .servicios__lista { padding-top: 2.5rem; }
 
   /* Proceso: número | texto | fotos */
@@ -632,15 +668,19 @@ a { color: inherit; }
   .paso__fotos { flex-wrap: nowrap; justify-content: flex-end; }
   /* en escritorio las fotos son más grandes (antes eran de 10.5 rem) y de altura pareja */
   .paso__fotos img { flex: 1 1 0; max-width: 18rem; height: 18rem; max-height: none; }
-  .pasos { margin-left: 12%; } /* sangría: alineación asimétrica */
 
-  /* Razones: dos columnas escalonadas */
+  /* Razones: dos columnas escalonadas. Es el ÚNICO desfase intencional de la página.
+     El tamaño de la cifra se ajusta al ancho para que las cuatro quepan en una línea. */
   .razones { grid-template-columns: 1fr 1fr; column-gap: 6rem; row-gap: 4rem; }
   .razon:nth-child(even) { margin-top: 5rem; }
+  .razon__cifra { font-size: clamp(2.6rem, 5.2vw, 5rem); }
 
-  /* Testimonios: cada cita con sangría distinta */
-  .cita:nth-child(2) { margin-left: 12%; }
-  .cita:nth-child(3) { margin-left: 24%; }
+  /* Servicios: el bloque de la foto acompaña mientras se lee la lista */
+  .servicios__rejilla > div:first-child {
+    position: sticky;
+    top: calc(var(--alto-barra) + 2rem);
+    align-self: start;
+  }
 
   .ubicacion__rejilla { grid-template-columns: 5fr 6fr; gap: 5rem; align-items: start; }
   .cotizar__rejilla { grid-template-columns: 4fr 6fr; gap: 6rem; }
