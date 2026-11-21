@@ -22,6 +22,8 @@ La página está completa y funcionando (10 secciones, versión de escritorio y 
 
 12. Nueva revisión visual en Chrome (escritorio 1280 px y celular 390 px, menú de tres rayas incluido): estructura y formato adecuados, sin desborde horizontal, sin fotos rotas y sin errores en consola. Se redujo el espacio entre palabras de las cifras de "Por qué elegirnos" (de `.18em` a `.05em`).
 
+13. Skills de ayuda copiados de otro proyecto (`Plataforma_Estudiantil`, tal como estaban, con su licencia) a `.claude/skills/`: `seo-audit`, `schema`, `copy-editing`, `cro`, `awesome-accessibility-audit` y `animation-performance`. Son solo consejos en texto: no instalan ni descargan nada. No cambian las reglas de `CLAUDE.md` (estilo sobrio, sin degradados ni neón, datos [EJEMPLO]).
+
 ## Decisiones de hoy
 
 - Usar el logo JG en la barra superior.
