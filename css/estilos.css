@@ -242,15 +242,6 @@ main > .seccion:last-child:not(.oscuro) { padding-bottom: clamp(1.5rem, 4vw, 2.5
   flex-shrink: 0;
 }
 
-.barra__whatsapp {
-  min-height: 2.5rem;
-  padding: .4rem .6rem;   /* compacto en pantallas estrechas */
-  font-size: .875rem;
-  white-space: nowrap;
-  border-color: var(--color-papel);
-  color: var(--color-papel);
-}
-.barra__whatsapp:hover { background: var(--color-papel); color: var(--color-tinta); }
 .solo-grande { display: none; }
 
 /* Botón de tres rayas (celular) */
@@ -363,8 +354,18 @@ main > .seccion:last-child:not(.oscuro) { padding-bottom: clamp(1.5rem, 4vw, 2.5
 .servicios__foto img { width: 100%; max-width: 47rem; } /* original: 756 px */
 
 .servicio {
+  display: grid;                      /* icono a la izquierda; nombre y texto a la derecha */
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: 1rem;
   padding-block: 1.5rem;
   border-top: 1px solid var(--color-linea);
+}
+.servicio__icono {
+  display: block;
+  grid-row: 1 / span 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-acento);
 }
 .servicio:last-child { border-bottom: 1px solid var(--color-linea); }
 .servicio__nombre {
@@ -426,7 +427,56 @@ main > .seccion:last-child:not(.oscuro) { padding-bottom: clamp(1.5rem, 4vw, 2.5
   font-size: 1.3rem;
 }
 .resultado img { width: 100%; max-width: 24.9375rem; } /* original: 399 px */
-.resultado__pie { max-width: 24rem; margin-top: .75rem; color: var(--color-acero); }
+
+/* Foto ampliable: el botón envuelve la foto y se ve igual que ella */
+.resultado__ampliar {
+  display: block;
+  width: 100%;
+  max-width: 24.9375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.resultado__ampliar img { display: block; }
+
+/* Ventana con la foto ampliada */
+.ampliada {
+  width: fit-content;          /* no se estira más allá del tamaño real de la foto */
+  max-width: calc(100vw - 2rem);
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.ampliada::backdrop { background: rgb(0 0 0 / .85); }
+.ampliada__foto {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 80dvh;
+  object-fit: contain;
+  background: var(--color-negro);
+}
+.ampliada__cerrar {
+  position: absolute;
+  top: -2.75rem;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1.5px solid var(--color-papel);
+  background: var(--color-negro);
+  color: var(--color-papel);
+  cursor: pointer;
+}
+.ampliada__cerrar svg { width: 1rem; height: 1rem; }
+.ampliada__cerrar:hover { background: var(--color-papel); color: var(--color-negro); }
 
 /* Espacio vacío para la foto "después" (misma proporción que la otra foto) */
 .espacio-foto {
@@ -598,9 +648,9 @@ main > .seccion:last-child:not(.oscuro) { padding-bottom: clamp(1.5rem, 4vw, 2.5
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    min-height: 3rem;
-    margin-top: 1.5rem;
+    width: 3.5rem;
+    min-height: 2rem;
+    margin-top: .75rem;
     background: transparent;
     border: 2px solid currentColor;
     border-radius: 999px;
@@ -608,8 +658,8 @@ main > .seccion:last-child:not(.oscuro) { padding-bottom: clamp(1.5rem, 4vw, 2.5
     cursor: pointer;
   }
   .plegable-boton svg {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.1rem;
+    height: 1.1rem;
     transition: transform .2s ease;
   }
   .plegable-boton[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -623,13 +673,152 @@ main > .seccion:last-child:not(.oscuro) { padding-bottom: clamp(1.5rem, 4vw, 2.5
 }
 
 /* ---------------------------------------------------------------------
+   13c. PORTADA COMPACTA (solo celular)
+   Objetivo: ver título, botón, foto y cifras en una sola pantalla.
+   --------------------------------------------------------------------- */
+@media (max-width: 39.99rem) {
+  .portada__panel { padding-block: 1.5rem 1.75rem; }
+  .portada__titulo { font-size: 1.875rem; }
+  .portada__texto { margin-top: .875rem; font-size: 1rem; line-height: 1.4; }
+  .portada__acciones { margin-top: 1.25rem; }
+  .portada__acciones .boton { min-height: 2.5rem; padding: .4rem 1.1rem; font-size: .95rem; }
+  /* En celular se oculta este segundo botón para ahorrar espacio */
+  .portada__acciones .boton--claro { display: none; }
+
+  /* Foto más baja: franja ancha en vez de rectángulo alto */
+  .portada__foto img { aspect-ratio: 16 / 7; }
+
+  /* Cifras: las 3 en una sola fila, más pequeñas */
+  .franja { padding-block: 1rem; }
+  .cifras { grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+  .cifra__numero { font-size: 1.5rem; }
+  .cifra__texto { margin-top: .25rem; font-size: .8rem; line-height: 1.2; }
+
+  /* Ubicación y horario: más junto. Teléfono y WhatsApp lado a lado,
+     botón de WhatsApp a lo ancho y mapa más bajo. */
+  .ubicacion__rejilla { gap: 1.5rem; }
+  .ubicacion .titulo-seccion { font-size: 1.75rem; }
+  .ubicacion .datos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; margin-top: 1rem; font-size: .95rem; }
+  .ubicacion .datos div { padding-block: .6rem; }
+  .ubicacion .datos div:nth-child(-n+2) { grid-column: 1 / -1; }
+  .ubicacion .datos div:last-child { border-bottom: 0; }
+  .ubicacion .datos div:nth-child(n+3) { border-bottom: 1px solid var(--color-linea); }
+  .ubicacion .datos dd { line-height: 1.4; }
+  .ubicacion .boton { display: flex; justify-content: center; margin-top: 1rem; }
+  .mapa iframe { height: 11rem; }
+}
+
+/* ---------------------------------------------------------------------
+   13e. SERVICIOS COMPACTOS (solo celular)
+   Textos cortos (el largo se muestra en computadora), menos espacio y foto más baja.
+   --------------------------------------------------------------------- */
+.texto-corto { display: none; }
+@media (max-width: 39.99rem) {
+  .texto-largo { display: none; }
+  .texto-corto { display: inline; }
+  .servicios .intro { font-size: 1rem; line-height: 1.4; }
+  /* Título y botón de plegar en la misma fila; el resto ocupa todo el ancho */
+  .servicios__rejilla > div:first-child { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; }
+  .servicios__rejilla > div:first-child > * { grid-column: 1 / -1; }
+  .servicios__rejilla > div:first-child > .titulo-seccion { grid-column: 1; grid-row: 1; }
+  .servicios__rejilla > div:first-child > .plegable-boton { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .servicios .intro { margin-top: .75rem; }
+  .servicios__rejilla { gap: 1rem; }
+  .servicios__foto { margin-top: 1rem; }
+  .servicios__foto img { height: 8rem; }
+  .servicio { grid-template-columns: 2rem 1fr; column-gap: .75rem; padding-block: .75rem; }
+  .servicio__icono { width: 2rem; height: 2rem; margin-top: .1rem; }
+  .servicio__nombre { font-size: 1.1rem; }
+  .servicio__texto { margin-top: .2rem; font-size: .95rem; line-height: 1.4; }
+  .servicios__enlace { margin-top: 1rem; }
+}
+
+/* ---------------------------------------------------------------------
+   13g. PASOS DE "CÓMO TRABAJAMOS" COMPACTOS (solo celular)
+   Número a la izquierda, nombre y texto al centro, icono a la derecha:
+   el texto empieza arriba, junto al número, y no debajo de él.
+   --------------------------------------------------------------------- */
+@media (max-width: 39.99rem) {
+  .proceso .intro { margin-top: .75rem; font-size: 1rem; line-height: 1.4; }
+  .pasos { margin-top: 1.25rem; }
+  .paso {
+    grid-template-columns: 2rem 1fr 2.25rem;
+    align-items: start;
+    gap: .1rem .85rem;
+    padding-block: .85rem;
+  }
+  .paso > div { display: contents; }          /* nombre y texto pasan a la rejilla del paso */
+  .paso__numero { grid-column: 1; grid-row: 1 / span 2; font-size: 2rem; line-height: 1; }
+  .paso__nombre { grid-column: 2; grid-row: 1; font-size: 1.1rem; }
+  .paso__texto { grid-column: 2; grid-row: 2; margin-top: 0; font-size: .95rem; line-height: 1.4; }
+  .paso__icono { grid-column: 3; grid-row: 1 / span 2; width: 2.25rem; height: 2.25rem; }
+}
+
+/* ---------------------------------------------------------------------
+   13h. RESULTADOS COMPACTOS (solo celular)
+   "Antes" y "Después" lado a lado, para compararlos de un vistazo.
+   --------------------------------------------------------------------- */
+@media (max-width: 39.99rem) {
+  .resultados__rejilla { grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; align-items: start; }
+  .resultado__etiqueta { margin-bottom: .4rem; font-size: 1.1rem; }
+  .espacio-foto { padding: .75rem; font-size: .85rem; line-height: 1.35; }
+  #resultados .intro { margin-top: .75rem; font-size: 1rem; line-height: 1.4; }
+}
+
+/* ---------------------------------------------------------------------
+   13f. COTIZACIÓN COMPACTA (solo celular)
+   Nombre y teléfono lado a lado, campos más bajos y menos espacio entre bloques.
+   La sección sigue siempre visible (no se pliega).
+   --------------------------------------------------------------------- */
+@media (max-width: 39.99rem) {
+  #cotizar { padding-block: 2rem; }
+  #cotizar .titulo-seccion { font-size: 1.75rem; }
+  #cotizar .intro { margin-top: .75rem; font-size: 1rem; line-height: 1.4; }
+  #cotizar .apoyo__foto { margin-top: .6rem; font-size: .95rem; line-height: 1.4; }
+  .cotizar__rejilla { gap: 1.25rem; }
+
+  .formulario { grid-template-columns: 1fr 1fr; gap: .75rem 1rem; }
+  .formulario .campo:nth-child(n+3), .formulario__error, .formulario .boton, .formulario__nota { grid-column: 1 / -1; }
+  .campo { gap: .25rem; }
+  .campo label { font-size: .9rem; line-height: 1.25; }
+  .campo input, .campo select { min-height: 2.5rem; padding-block: .4rem; }
+  .campo textarea { min-height: 4rem; padding-block: .4rem; }
+  .formulario .boton { justify-self: stretch; text-align: center; margin-top: .25rem; }
+  .formulario__nota { font-size: .85rem; line-height: 1.3; }
+}
+
+/* ---------------------------------------------------------------------
+   13d. UBICACIÓN EN EL PIE (solo celular)
+   En celular la sección "Ubicación y horario" se oculta y sus datos van en el pie.
+   En 40 rem o más pasa lo contrario: sección visible y bloque del pie oculto.
+   --------------------------------------------------------------------- */
+.pie__movil { display: none; }
+@media (max-width: 39.99rem) {
+  #ubicacion { display: none; }
+  /* Pie compacto: menos espacio, sin la descripción (ya está en la portada),
+     y "Cómo llegar" como botón pequeño junto a la dirección */
+  .pie { padding-block: 1.75rem 1.25rem; font-size: .95rem; }
+  .pie__rejilla { gap: 1rem; }
+  .pie__marca { font-size: 1.25rem; }
+  .pie__descripcion { display: none; }
+  .pie__datos p { margin-bottom: .4rem; line-height: 1.4; }
+  .pie__datos p:last-child { margin-bottom: 0; }
+  .pie__movil { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem; }
+  .pie__movil p { margin: 0; line-height: 1.4; }
+  .pie__movil p:nth-child(2) { grid-column: 1 / -1; }
+  .pie__movil .boton { grid-column: 2; grid-row: 1; min-height: 2rem; padding: .25rem .8rem; font-size: .85rem; }
+  .pie__movil .pie__enlaces-movil { grid-column: 1 / -1; display: flex; gap: 1.5rem; }
+  .pie__enlaces-movil a { padding-block: .35rem; font-weight: 700; }
+  .pie__legal { margin-top: 1.25rem; padding-top: 1rem; font-size: .85rem; }
+}
+
+/* ---------------------------------------------------------------------
    14. ADAPTACIÓN A PANTALLAS MÁS GRANDES
    --------------------------------------------------------------------- */
 @media (min-width: 40rem) {
   :root { --margen: 2rem; }
   .solo-grande { display: inline; }
   .barra__interior { gap: .75rem; }
-  .barra__whatsapp { padding: .4rem 1rem; font-size: .95rem; }
   .franja { padding-block: 1.5rem; }
   .cifras { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.75rem; }
   .cifra__numero { font-size: clamp(2.5rem, 8vw, 3.75rem); }
@@ -652,11 +841,10 @@ main > .seccion:last-child:not(.oscuro) { padding-bottom: clamp(1.5rem, 4vw, 2.5
   }
   .barra__menu a { padding: .25rem 0; border: 0; font-size: .95rem; }
   .barra__menu a:hover { text-decoration: underline; text-underline-offset: .3em; color: inherit; }
-  /* Orden en computadora: marca, enlaces, y el botón de WhatsApp al extremo derecho */
+  /* Orden en computadora: marca y enlaces */
   .barra__marca { margin-right: 2rem; }
   .barra__interior { gap: 0; }
   .barra__menu { margin-right: auto; }
-  .barra__whatsapp { margin-left: 1.5rem; }
 
   /* Portada: bloque negro a la izquierda (alineado con el resto de la página)
      y foto grande a la derecha, hasta el borde de la pantalla */
@@ -681,23 +869,13 @@ main > .seccion:last-child:not(.oscuro) { padding-bottom: clamp(1.5rem, 4vw, 2.5
     grid-template-rows: repeat(3, auto);
     grid-auto-flow: column;
     column-gap: 4rem;
-    counter-reset: servicio;
   }
   .servicios__lista ul { display: contents; }
-  .servicio { position: relative; padding: 1.1rem 0 1.1rem 3.25rem; counter-increment: servicio; }
+  .servicio { display: block; position: relative; padding: 1.1rem 0 1.1rem 3.5rem; }
   .servicio:last-child { border-bottom: 0; }
-  .servicio::before {
-    content: counter(servicio);
-    position: absolute;
-    left: 0;
-    top: .85rem;
-    font-weight: 800;
-    font-stretch: 75%;
-    font-size: 2.25rem;
-    line-height: 1;
-    color: var(--color-acento);
-  }
-  .servicios__enlace { margin-top: 0; padding: 1.1rem 0 1.1rem 3.25rem; border-top: 1px solid var(--color-linea); }
+  /* El icono ocupa el lugar donde antes iba el número */
+  .servicio__icono { position: absolute; left: 0; top: 1.1rem; }
+  .servicios__enlace { margin-top: 0; padding: 1.1rem 0 1.1rem 3.5rem; border-top: 1px solid var(--color-linea); }
 
   /* Proceso: dos columnas (pasos 1 a 3 a la izquierda, 4 y 5 a la derecha).
      Cada paso: número | ícono | texto */

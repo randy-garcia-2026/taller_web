@@ -138,3 +138,42 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (enlace)
     bloques[0].parentNode.insertBefore(boton, bloques[0]);
   });
 })();
+
+/* ---------- 5. Ampliar fotos de Resultados ---------- */
+// Al tocar una foto de "Resultados" se abre en grande, con una X para cerrar.
+// También se cierra con la tecla Esc o tocando fuera de la foto.
+// Cualquier foto nueva que se agregue dentro de ".resultado" queda ampliable sola.
+(function () {
+  var fotos = document.querySelectorAll(".resultado img");
+  if (!fotos.length || typeof HTMLDialogElement === "undefined") return;
+
+  var ventana = document.createElement("dialog");
+  ventana.className = "ampliada";
+  ventana.setAttribute("aria-label", "Foto ampliada");
+  ventana.innerHTML =
+    '<button type="button" class="ampliada__cerrar" aria-label="Cerrar foto">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" ' +
+    'stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
+    '<img class="ampliada__foto" alt="">';
+  document.body.appendChild(ventana);
+  var grande = ventana.querySelector(".ampliada__foto");
+
+  fotos.forEach(function (foto) {
+    // La foto se envuelve en un botón para que también se pueda abrir con el teclado
+    var boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "resultado__ampliar";
+    boton.setAttribute("aria-label", "Ampliar foto");
+    foto.parentNode.insertBefore(boton, foto);
+    boton.appendChild(foto);
+    boton.addEventListener("click", function () {
+      grande.src = foto.currentSrc || foto.src;
+      grande.alt = foto.alt;
+      ventana.showModal();
+    });
+  });
+
+  ventana.querySelector(".ampliada__cerrar").addEventListener("click", function () { ventana.close(); });
+  // Tocar fuera de la foto (el fondo oscuro) también cierra
+  ventana.addEventListener("click", function (e) { if (e.target === ventana) ventana.close(); });
+})();

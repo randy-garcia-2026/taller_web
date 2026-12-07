@@ -1,6 +1,6 @@
 # PROGRESO: Taller Web
 
-Última actualización: 21 de noviembre de 2026.
+Última actualización: 7 de diciembre de 2026.
 
 ## Dónde quedamos
 
@@ -35,7 +35,18 @@ La página está completa y funcionando (10 secciones, versión de escritorio y 
     - Se decidió dejar el rojo (no el dorado) en botones y números.
     - Esta revisión se hizo leyendo el código y las capturas del usuario: la extensión de Chrome no estaba conectada, así que no se verificó en pantalla por cuenta propia.
 
-## Decisiones de hoy
+15. Versión de celular compacta (7 de diciembre, aprobada por el usuario). Todo en celular (menos de 40 rem); computadora casi no cambia:
+    - Portada: título más pequeño, foto más baja, cifras en una sola fila y sin el segundo botón de WhatsApp. El botón "Pedir cotización" es más pequeño y ahora baja a la sección de Cotización de la misma página (en celular y computadora).
+    - Servicios: textos cortos en celular (los largos quedan para computadora), iconos de línea en cada servicio (también en computadora, en lugar de los números) y botón de plegar pequeño en la misma fila del título; con la sección cerrada solo se ve el título.
+    - Ubicación y horario: la sección se oculta en celular y sus datos pasan al pie (dirección, horario "Lun a vie / Sáb", botón pequeño "Cómo llegar" a Google Maps). En computadora sigue la sección con el mapa.
+    - Cotización: Nombre y teléfono lado a lado, campos más bajos, textos de arriba más cortos.
+    - Pie: más compacto, sin descripción en celular, con enlaces a Proceso y Resultados.
+    - Proceso: pasos con número, texto e icono en una fila compacta. Resultados: Antes y Después lado a lado, sin pie de foto y con el texto "Algunos trabajos."
+    - Se quitaron los botones de plegar en Proceso, Resultados, Opiniones y Ubicación (solo Servicios conserva el suyo).
+    - Fotos de Resultados ampliables al tocarlas (ventana con X, Esc o toque fuera para cerrar), en `js/main.js` sección 5. La foto actual mide 399 px; para verla realmente grande hay que subir fotos de mayor resolución (unos 1200 px).
+    - Se quitó el botón de WhatsApp de la barra superior (celular y computadora). Los enlaces a `js/main.js` llevan `?v=2` para evitar que el navegador use una copia vieja; subir el número si se cambia el archivo.
+
+## Decisiones del 21 de noviembre
 
 - Usar el logo JG en la barra superior.
 - Pasar las zonas oscuras al negro del logo y el texto a negro suave y gris neutro (sin negro puro en textos).
@@ -53,6 +64,8 @@ La página está completa y funcionando (10 secciones, versión de escritorio y 
 - **GitHub:** los puntos de restauración nuevos no se han subido al repositorio `uniformes`. El `git push` falló por falta de credenciales en la terminal. Hacerlo desde VS Code (Sincronizar cambios) o con `git push origin main` en tu terminal.
 - Todos los datos siguen siendo de práctica [EJEMPLO]: teléfonos, dirección, horario, opiniones y cifras.
 - Los números de ejemplo tienen formato real de Guatemala: el botón de WhatsApp y el formulario abren un chat con ese número. Para probar el formulario, usar un número propio en `NUMERO_WHATSAPP` (`js/main.js`).
+
+- **Celular sin botón de WhatsApp arriba:** quedó solo en el formulario y el pie. Si hace falta, devolver el botón "Escribir por WhatsApp" a la portada en celular.
 
 ## Siguiente paso para mañana
 
