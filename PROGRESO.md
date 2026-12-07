@@ -44,6 +44,7 @@ La página está completa y funcionando (10 secciones, versión de escritorio y 
     - Proceso: pasos con número, texto e icono en una fila compacta. Resultados: Antes y Después lado a lado, sin pie de foto y con el texto "Algunos trabajos."
     - Se quitaron los botones de plegar en Proceso, Resultados, Opiniones y Ubicación (solo Servicios conserva el suyo).
     - Fotos de Resultados ampliables al tocarlas (ventana con X, Esc o toque fuera para cerrar), en `js/main.js` sección 5. La foto actual mide 399 px; para verla realmente grande hay que subir fotos de mayor resolución (unos 1200 px).
+    - Computadora: menos espacio en blanco entre Servicios y Ubicación.
     - Se quitó el botón de WhatsApp de la barra superior (celular y computadora). Los enlaces a `js/main.js` llevan `?v=2` para evitar que el navegador use una copia vieja; subir el número si se cambia el archivo.
 
 ## Decisiones del 21 de noviembre

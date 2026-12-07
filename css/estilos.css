@@ -820,6 +820,9 @@ main > .seccion:last-child:not(.oscuro) { padding-bottom: clamp(1.5rem, 4vw, 2.5
   .solo-grande { display: inline; }
   .barra__interior { gap: .75rem; }
   .franja { padding-block: 1.5rem; }
+  /* Menos aire entre Servicios y Ubicación (antes se juntaban dos márgenes grandes) */
+  .servicios { padding-bottom: 2rem; }
+  .ubicacion { padding-top: 2.5rem; }
   .cifras { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.75rem; }
   .cifra__numero { font-size: clamp(2.5rem, 8vw, 3.75rem); }
   .resultados__rejilla { grid-template-columns: 1fr 1fr; align-items: start; }
