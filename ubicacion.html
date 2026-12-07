@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/jpeg" href="img/logo-jg.jpg">
+
+  <title>Ubicación y horario | Taller Web</title>
+  <meta name="description" content="Dirección, horario y teléfonos del taller en San Cristóbal.">
+
+  <!-- Fuente Archivo (Google Fonts). Para cambiarla, edita también --fuente en css/estilos.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ 1. BARRA SUPERIOR FIJA ============
+       CAMBIAR: el número de WhatsApp está en wa.me/50255550187 (código de país + número, sin signos).
+       El mensaje que se escribe solo está después de "?text=". -->
+  <header class="barra">
+    <div class="contenedor barra__interior">
+      <a class="barra__marca" href="index.html">
+        <img class="barra__logo" src="img/logo-jg.jpg" width="48" height="48" alt="Logo JG, enderezado y pintura">
+        <span>Taller Web</span>
+      </a>
+
+      <nav class="barra__menu" id="menu" aria-label="Principal">
+        <a class="menu__inicio" href="index.html" aria-label="Volver al inicio">Inicio</a>
+        <a href="proceso.html">Proceso</a>
+        <a href="resultados.html">Resultados</a>
+        <a href="ubicacion.html" aria-current="page">Ubicación</a>
+      </nav>
+
+      <a class="boton barra__whatsapp"
+         href="https://wa.me/50255550187?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20de%20carrocer%C3%ADa%20o%20pintura."
+         aria-label="Escribir por WhatsApp">
+        <span class="solo-grande">Escribir por&nbsp;</span>WhatsApp
+      </a>
+
+      <button class="barra__boton-menu" type="button" aria-expanded="false"
+              aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ 8. UBICACIÓN Y HORARIO ============ -->
+    <section class="seccion ubicacion" id="ubicacion" aria-labelledby="t-ubicacion">
+      <div class="contenedor ubicacion__rejilla">
+        <div class="revelar">
+          <h2 class="titulo-seccion" id="t-ubicacion">Ubicación y horario</h2>
+          <!-- CAMBIAR: dirección, horario y teléfonos (todo [EJEMPLO]) -->
+          <dl class="datos" data-plegable="ubicación y horario">
+            <div>
+              <dt>Dirección</dt>
+              <dd>San Cristóbal</dd>
+            </div>
+            <div>
+              <dt>Horario</dt>
+              <dd>Lunes a viernes 8:00 a 17:30. Sábados 8:00 a 13:00. Domingos cerrado.</dd>
+            </div>
+            <div>
+              <dt>Teléfono</dt>
+              <dd><a href="tel:+50225550142">(+502) 2555-0142</a></dd>
+            </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd><a href="https://wa.me/50255550187">(+502) 5555-0187</a></dd>
+            </div>
+          </dl>
+          <a class="boton boton--principal" href="https://wa.me/50255550187?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20de%20carrocer%C3%ADa%20o%20pintura.">Escribir por WhatsApp</a>
+        </div>
+
+        <!-- CAMBIAR: el mapa muestra San Cristóbal en general. Con la dirección real, cambia lo que está después de "q=" en el src. -->
+        <div class="mapa revelar" data-plegable="ubicación y horario">
+          <iframe title="Mapa de Google Maps de San Cristóbal"
+                  src="https://www.google.com/maps?q=San+Crist%C3%B3bal,+Mixco,+Guatemala&amp;output=embed"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. PIE DE PÁGINA ============ -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div>
+          <p class="pie__marca">Taller Web</p>
+          <p class="pie__descripcion">Enderezado y pintura de carros en Ciudad de Guatemala.</p>
+        </div>
+        <div class="pie__datos">
+          <p>Teléfono: <a href="tel:+50225550142">(+502) 2555-0142</a></p>
+          <p>WhatsApp: <a href="https://wa.me/50255550187">(+502) 5555-0187</a></p>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <p>© 2026 Taller Web</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</body>
+</html>

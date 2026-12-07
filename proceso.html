@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/jpeg" href="img/logo-jg.jpg">
+
+  <title>Cómo trabajamos | Taller Web</title>
+  <meta name="description" content="Los pasos de una reparación de carrocería y pintura, de la revisión a la entrega.">
+
+  <!-- Fuente Archivo (Google Fonts). Para cambiarla, edita también --fuente en css/estilos.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ 1. BARRA SUPERIOR FIJA ============
+       CAMBIAR: el número de WhatsApp está en wa.me/50255550187 (código de país + número, sin signos).
+       El mensaje que se escribe solo está después de "?text=". -->
+  <header class="barra">
+    <div class="contenedor barra__interior">
+      <a class="barra__marca" href="index.html">
+        <img class="barra__logo" src="img/logo-jg.jpg" width="48" height="48" alt="Logo JG, enderezado y pintura">
+        <span>Taller Web</span>
+      </a>
+
+      <nav class="barra__menu" id="menu" aria-label="Principal">
+        <a class="menu__inicio" href="index.html" aria-label="Volver al inicio">Inicio</a>
+        <a href="proceso.html" aria-current="page">Proceso</a>
+        <a href="resultados.html">Resultados</a>
+      </nav>
+
+      <a class="boton barra__whatsapp"
+         href="https://wa.me/50255550187?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20de%20carrocer%C3%ADa%20o%20pintura."
+         aria-label="Escribir por WhatsApp">
+        <span class="solo-grande">Escribir por&nbsp;</span>WhatsApp
+      </a>
+
+      <button class="barra__boton-menu" type="button" aria-expanded="false"
+              aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ 4. PROCESO ============ -->
+    <section class="seccion proceso" id="proceso" aria-labelledby="t-proceso">
+      <div class="contenedor">
+        <div class="revelar">
+          <h2 class="titulo-seccion" id="t-proceso">Cómo trabajamos</h2>
+          <p class="intro">Estos son los pasos de una reparación, de la revisión a la entrega.</p>
+        </div>
+
+        <ol class="pasos" data-plegable="cómo trabajamos">
+          <li class="paso revelar">
+            <span class="paso__numero" aria-hidden="true">1</span>
+            <span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h16v6H16z"/><path d="M12 11h4M32 11h4v31H12V11"/><path d="M18 28l5 5 9-11"/></svg></span>
+            <div>
+              <h3 class="paso__nombre"><span class="solo-lectores">Paso 1. </span>Revisión y cotización</h3>
+              <p class="paso__texto">Revisamos el carro y te damos la cotización por escrito antes de empezar.</p>
+            </div>
+          </li>
+          <li class="paso revelar">
+            <span class="paso__numero" aria-hidden="true">2</span>
+            <span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(40 24 24)"><rect x="11" y="4" width="26" height="12" rx="2"/><rect x="21" y="16" width="6" height="28" rx="1.5"/></g></svg></span>
+            <div>
+              <h3 class="paso__nombre"><span class="solo-lectores">Paso 2. </span>Enderezado</h3>
+              <p class="paso__texto">Corregimos golpes y deformaciones hasta que cada pieza vuelva a su forma.</p>
+            </div>
+          </li>
+          <li class="paso revelar">
+            <span class="paso__numero" aria-hidden="true">3</span>
+            <span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="12" width="30" height="14" rx="2"/><path d="M16 12V8h16v4M9 33h30M13 39h22"/></svg></span>
+            <div>
+              <h3 class="paso__nombre"><span class="solo-lectores">Paso 3. </span>Lijado y preparación</h3>
+              <p class="paso__texto">Lijamos la superficie para que la pintura agarre bien y quede pareja.</p>
+            </div>
+          </li>
+          <li class="paso revelar">
+            <span class="paso__numero" aria-hidden="true">4</span>
+            <span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="28" height="11" rx="2"/><path d="M36 13h4v12H24v6"/><rect x="21" y="31" width="6" height="11" rx="1"/></svg></span>
+            <div>
+              <h3 class="paso__nombre"><span class="solo-lectores">Paso 4. </span>Igualación de color y pintura</h3>
+              <p class="paso__texto">Preparamos el color según el de tu carro y aplicamos la pintura y el barniz.</p>
+            </div>
+          </li>
+          <li class="paso revelar">
+            <span class="paso__numero" aria-hidden="true">5</span>
+            <span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l4.5 13.5L42 23l-13.5 4.5L24 41l-4.5-13.5L6 23l13.5-4.5z"/></svg></span>
+            <div>
+              <h3 class="paso__nombre"><span class="solo-lectores">Paso 5. </span>Pulido y entrega</h3>
+              <p class="paso__texto">Pulimos, revisamos el trabajo contigo y te entregamos la garantía por escrito.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. PIE DE PÁGINA ============ -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div>
+          <p class="pie__marca">Taller Web</p>
+          <p class="pie__descripcion">Enderezado y pintura de carros en Ciudad de Guatemala.</p>
+        </div>
+        <div class="pie__datos">
+          <p>Teléfono: <a href="tel:+50225550142">(+502) 2555-0142</a></p>
+          <p>WhatsApp: <a href="https://wa.me/50255550187">(+502) 5555-0187</a></p>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <p>© 2026 Taller Web</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</body>
+</html>

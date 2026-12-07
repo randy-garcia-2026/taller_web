@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/jpeg" href="img/logo-jg.jpg">
+
+  <title>Opiniones | Taller Web</title>
+  <meta name="description" content="Por qué elegirnos y lo que dicen nuestros clientes.">
+
+  <!-- Fuente Archivo (Google Fonts). Para cambiarla, edita también --fuente en css/estilos.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ 1. BARRA SUPERIOR FIJA ============
+       CAMBIAR: el número de WhatsApp está en wa.me/50255550187 (código de país + número, sin signos).
+       El mensaje que se escribe solo está después de "?text=". -->
+  <header class="barra">
+    <div class="contenedor barra__interior">
+      <a class="barra__marca" href="index.html">
+        <img class="barra__logo" src="img/logo-jg.jpg" width="48" height="48" alt="Logo JG, enderezado y pintura">
+        <span>Taller Web</span>
+      </a>
+
+      <nav class="barra__menu" id="menu" aria-label="Principal">
+        <a class="menu__inicio" href="index.html" aria-label="Volver al inicio">Inicio</a>
+        <a href="proceso.html">Proceso</a>
+        <a href="resultados.html">Resultados</a>
+      </nav>
+
+      <a class="boton barra__whatsapp"
+         href="https://wa.me/50255550187?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20de%20carrocer%C3%ADa%20o%20pintura."
+         aria-label="Escribir por WhatsApp">
+        <span class="solo-grande">Escribir por&nbsp;</span>WhatsApp
+      </a>
+
+      <button class="barra__boton-menu" type="button" aria-expanded="false"
+              aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ 6. POR QUÉ ELEGIRNOS ============ -->
+    <section class="seccion oscuro" id="por-que" aria-labelledby="t-porque">
+      <div class="contenedor">
+        <h2 class="titulo-seccion revelar" id="t-porque">Por qué elegirnos</h2>
+
+        <!-- CAMBIAR: las cifras y los textos de las 4 razones -->
+        <ul class="razones" data-plegable="por qué elegirnos">
+          <li class="razon revelar">
+            <span class="razon__cifra">15 años</span>
+            <p class="razon__texto">de experiencia en enderezado y pintura de carros.</p>
+          </li>
+          <li class="razon revelar">
+            <span class="razon__cifra">12 meses</span>
+            <p class="razon__texto">de garantía en pintura y 6 meses en enderezado, por escrito en la orden de trabajo.</p>
+          </li>
+          <li class="razon revelar">
+            <span class="razon__cifra">Por escrito</span>
+            <p class="razon__texto">La cotización, antes de empezar, para que sepas qué se va a hacer.</p>
+          </li>
+          <li class="razon revelar">
+            <span class="razon__cifra">Color igualado</span>
+            <p class="razon__texto">Preparamos la mezcla según el color actual de tu carro para que lo reparado no se note.</p>
+          </li>
+        </ul>
+
+        <p class="razones__cierre revelar" data-plegable="por qué elegirnos">Trabajamos con carros particulares, pilotos de plataformas y de taxi, y empresas con 2 a 10 vehículos.</p>
+      </div>
+    </section>
+
+    <!-- ============ 7. TESTIMONIOS ============ -->
+    <section class="seccion" id="opiniones" aria-labelledby="t-opiniones">
+      <div class="contenedor">
+        <h2 class="titulo-seccion revelar" id="t-opiniones">Lo que dicen nuestros clientes</h2>
+
+        <!-- CAMBIAR: opiniones (textos de las opiniones) -->
+        <div class="citas" data-plegable="opiniones">
+          <figure class="cita revelar">
+            <blockquote class="cita__texto">“Me rasparon la puerta en un parqueo y quedó como nueva. El color es idéntico.”</blockquote>
+            <figcaption class="cita__autor">Ana Lucía M.</figcaption>
+          </figure>
+          <figure class="cita revelar">
+            <blockquote class="cita__texto">“Trabajo con el carro todos los días. Me dijeron cuatro días y me lo entregaron en cuatro días.”</blockquote>
+            <figcaption class="cita__autor">Carlos P., piloto de plataforma</figcaption>
+          </figure>
+          <figure class="cita revelar">
+            <blockquote class="cita__texto">“Les llevamos dos pickups de la empresa. Nos dieron la cotización por escrito antes de empezar.”</blockquote>
+            <figcaption class="cita__autor">Mynor R., encargado de una distribuidora</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. PIE DE PÁGINA ============ -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div>
+          <p class="pie__marca">Taller Web</p>
+          <p class="pie__descripcion">Enderezado y pintura de carros en Ciudad de Guatemala.</p>
+        </div>
+        <div class="pie__datos">
+          <p>Teléfono: <a href="tel:+50225550142">(+502) 2555-0142</a></p>
+          <p>WhatsApp: <a href="https://wa.me/50255550187">(+502) 5555-0187</a></p>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <p>© 2026 Taller Web</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</body>
+</html>

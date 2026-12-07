@@ -29,7 +29,7 @@
   --ancho-max: 72rem;
   --margen: 1.25rem;             /* espacio a los lados en celular */
   --alto-barra: 4rem;
-  --espacio-seccion: clamp(3rem, 12vw, 9rem); /* aire entre secciones */
+  --espacio-seccion: clamp(2.5rem, 6vw, 4.5rem); /* aire entre secciones */
 }
 
 /* ---------------------------------------------------------------------
@@ -50,7 +50,13 @@ body {
   line-height: 1.6;
   color: var(--color-tinta);
   background: var(--color-papel);
+  /* El pie siempre llega al borde de abajo, aunque la pantalla tenga poco contenido */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
+main { flex: 1; display: flex; flex-direction: column; }
+main > .seccion:last-child { flex: 1; }
 
 img { display: block; max-width: 100%; height: auto; }
 
@@ -97,8 +103,7 @@ a { color: inherit; }
   color: var(--color-acero);
   white-space: nowrap;
 }
-.oscuro .ejemplo,
-.pie .ejemplo { color: var(--color-tinta-suave); }
+.oscuro .ejemplo { color: var(--color-tinta-suave); }
 
 /* Dentro de títulos y cifras grandes, la marca no hereda el tamaño ni el
    ancho de la letra: se ve pequeña, normal y en color secundario */
@@ -132,6 +137,11 @@ a { color: inherit; }
 }
 
 .seccion { padding-block: var(--espacio-seccion); }
+/* Servicios va justo debajo de la franja roja: menos aire arriba */
+.servicios { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+/* En las pantallas de una sola sección (Proceso, Resultados, etc.): menos aire junto a la barra y al pie */
+main > .seccion:first-child { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+main > .seccion:last-child:not(.oscuro) { padding-bottom: clamp(1.5rem, 4vw, 2.5rem); }
 
 .oscuro {
   background: var(--color-negro);
@@ -279,6 +289,8 @@ a { color: inherit; }
   border-bottom: 1px solid var(--color-linea-barra);
 }
 .barra__menu a:hover { color: var(--color-tinta-suave); }
+/* Página en la que estás: subrayada */
+.barra__menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
 
 /* ---------------------------------------------------------------------
    5. PORTADA
@@ -376,14 +388,17 @@ a { color: inherit; }
 
 .paso {
   display: grid;
-  gap: 1rem;
-  padding-block: 2rem;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding-block: 1.25rem;
   border-top: 2px solid var(--color-tinta);
 }
+.paso > div { grid-column: 1 / -1; }
 .paso__numero {
   font-weight: 800;
   font-stretch: 75%;
-  font-size: clamp(3.5rem, 12vw, 6rem);
+  font-size: clamp(2.5rem, 9vw, 3.75rem);
   line-height: .9;
   color: var(--color-acento);
 }
@@ -395,9 +410,9 @@ a { color: inherit; }
 }
 .paso__texto { max-width: 30rem; margin-top: .5rem; }
 
-.paso__fotos { display: flex; flex-wrap: wrap; gap: 1rem; }
-/* Las fotos del proceso son pequeñas: se muestran sin estirarse */
-.paso__fotos img { flex: 1 1 9rem; min-width: 0; max-height: 20rem; object-fit: cover; } /* en celular las fotos aprovechan el ancho */
+/* Ícono de línea que representa cada paso */
+.paso__icono { display: block; width: 3.5rem; height: 3.5rem; color: var(--color-tinta); justify-self: end; }
+.paso__icono svg { display: block; width: 100%; height: 100%; }
 
 /* ---------------------------------------------------------------------
    8. ANTES Y DESPUÉS
@@ -523,8 +538,8 @@ a { color: inherit; }
 .campo select:focus-visible,
 .campo textarea:focus-visible { outline-offset: 0; border-color: var(--color-acento); }
 
+.formulario__error:empty { display: none; }  /* sin aviso, no ocupa espacio */
 .formulario__error {
-  min-height: 1.5rem;
   font-weight: 600;
   color: var(--color-acento);
 }
@@ -551,7 +566,7 @@ a { color: inherit; }
 /* ---------------------------------------------------------------------
    13. PIE DE PÁGINA
    --------------------------------------------------------------------- */
-.pie { padding-block: 4rem 2.5rem; background: var(--color-negro); color: var(--color-papel); border-top: 1px solid var(--color-linea-oscura); }
+.pie { padding-block: 3rem 2rem; background: var(--color-negro); color: var(--color-papel); border-top: 1px solid var(--color-linea-oscura); }
 .pie__rejilla { display: grid; gap: 2.5rem; }
 .pie__marca {
   font-weight: 800;
@@ -615,9 +630,9 @@ a { color: inherit; }
   .solo-grande { display: inline; }
   .barra__interior { gap: .75rem; }
   .barra__whatsapp { padding: .4rem 1rem; font-size: .95rem; }
-  .franja { padding-block: 2.25rem; }
+  .franja { padding-block: 1.5rem; }
   .cifras { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.75rem; }
-  .cifra__numero { font-size: clamp(3.25rem, 11vw, 5.5rem); }
+  .cifra__numero { font-size: clamp(2.5rem, 8vw, 3.75rem); }
   .resultados__rejilla { grid-template-columns: 1fr 1fr; align-items: start; }
   .pie__rejilla { grid-template-columns: 1.2fr 1fr 1fr; }
 }
@@ -645,29 +660,62 @@ a { color: inherit; }
 
   /* Portada: bloque negro a la izquierda (alineado con el resto de la página)
      y foto grande a la derecha, hasta el borde de la pantalla */
-  .portada__rejilla { grid-template-columns: 6fr 5fr; min-height: 36rem; }
+  .portada__rejilla { grid-template-columns: 6fr 5fr; min-height: 32rem; }
   .portada__panel {
     display: grid;
-    align-content: center;
+    align-content: start;      /* el texto empieza más arriba */
+    padding-top: 3rem;
     padding-left: max(var(--margen), calc((100vw - var(--ancho-max)) / 2 + var(--margen)));
     padding-right: 3rem;
   }
   .portada__foto img { aspect-ratio: auto; }
 
-  /* Servicios: títulos y foto (ahora más grande) a la izquierda, lista a la derecha */
-  .servicios__rejilla { grid-template-columns: 6fr 5fr; gap: 4rem; }
-  .servicios__lista { padding-top: 2.5rem; }
-
-  /* Proceso: número | texto | fotos */
-  .paso {
-    grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1.5fr);
-    gap: 2rem;
-    align-items: start;
-    padding-block: 2.5rem;
+  /* Servicios: título arriba, foto como banda ancha y la lista en dos columnas
+     (3 a la izquierda, 2 a la derecha y el enlace de WhatsApp), todo en una pantalla */
+  .servicios__rejilla { gap: 1.5rem; }
+  .servicios__foto { margin-top: 1.5rem; }
+  .servicios__foto img { max-width: none; height: 12rem; object-fit: cover; object-position: center 68%; }
+  .servicios__lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    column-gap: 4rem;
+    counter-reset: servicio;
   }
-  .paso__fotos { flex-wrap: nowrap; justify-content: flex-end; }
-  /* en escritorio las fotos son más grandes (antes eran de 10.5 rem) y de altura pareja */
-  .paso__fotos img { flex: 1 1 0; max-width: 18rem; height: 18rem; max-height: none; }
+  .servicios__lista ul { display: contents; }
+  .servicio { position: relative; padding: 1.1rem 0 1.1rem 3.25rem; counter-increment: servicio; }
+  .servicio:last-child { border-bottom: 0; }
+  .servicio::before {
+    content: counter(servicio);
+    position: absolute;
+    left: 0;
+    top: .85rem;
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--color-acento);
+  }
+  .servicios__enlace { margin-top: 0; padding: 1.1rem 0 1.1rem 3.25rem; border-top: 1px solid var(--color-linea); }
+
+  /* Proceso: dos columnas (pasos 1 a 3 a la izquierda, 4 y 5 a la derecha).
+     Cada paso: número | ícono | texto */
+  .pasos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    column-gap: 4rem;
+  }
+  .paso {
+    grid-template-columns: 3.25rem 3rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.25rem;
+  }
+  .paso > div { grid-column: auto; }
+  .paso__icono { width: 3rem; height: 3rem; justify-self: start; }
+  .paso__texto { margin-top: .25rem; }
 
   /* Razones: dos columnas escalonadas. Es el ÚNICO desfase intencional de la página.
      El tamaño de la cifra se ajusta al ancho para que las cuatro quepan en una línea. */
@@ -675,14 +723,33 @@ a { color: inherit; }
   .razon:nth-child(even) { margin-top: 5rem; }
   .razon__cifra { font-size: clamp(2.6rem, 5.2vw, 5rem); }
 
-  /* Servicios: el bloque de la foto acompaña mientras se lee la lista */
-  .servicios__rejilla > div:first-child {
-    position: sticky;
-    top: calc(var(--alto-barra) + 2rem);
-    align-self: start;
-  }
-
-  .ubicacion__rejilla { grid-template-columns: 5fr 6fr; gap: 5rem; align-items: start; }
-  .cotizar__rejilla { grid-template-columns: 4fr 6fr; gap: 6rem; }
-  .pie__rejilla { grid-template-columns: 1fr 1.4fr .7fr; gap: 4rem; }
+  /* Ubicación: bloque más compacto. Título en una línea, datos con letra normal
+     (teléfono y WhatsApp lado a lado) y mapa más bajo, de la altura del bloque de datos */
+  .ubicacion__rejilla { grid-template-columns: 6fr 5fr; gap: 4rem; align-items: start; }
+  .ubicacion .titulo-seccion { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+  .ubicacion .datos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin-top: 1.25rem; font-size: .95rem; }
+  .ubicacion .datos div { padding-block: .75rem; }
+  .ubicacion .datos div:nth-child(-n+2) { grid-column: 1 / -1; }
+  .ubicacion .datos div:last-child { border-bottom: 0; }
+  .ubicacion .datos div:nth-child(n+3) { border-bottom: 1px solid var(--color-linea); }
+  .ubicacion .boton { margin-top: 1.5rem; }
+  .ubicacion .mapa iframe { height: 17rem; }
+  /* Cotización: bloque más compacto. Nombre y teléfono lado a lado, caja de texto más baja
+     y el botón junto a su nota. Las esquinas de las cajas se quedan cuadradas, como los botones. */
+  .cotizar__rejilla { grid-template-columns: 4fr 6fr; gap: 4rem; align-items: start; }
+  .formulario { max-width: none; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+  .formulario .campo:nth-child(n+3), .formulario__error { grid-column: 1 / -1; }
+  .campo input, .campo select { min-height: 2.75rem; padding-block: .55rem; }
+  .campo textarea { min-height: 5rem; }
+  .formulario .boton { grid-column: 1; }
+  .formulario__nota { grid-column: 2; align-self: center; }
+  .apoyo { margin-top: 1.5rem; }
+  /* Pie compacto: una sola fila (marca y descripción | teléfonos | derechos) */
+  .pie { padding-block: 1.75rem; }
+  .pie .contenedor { display: flex; justify-content: space-between; align-items: center; gap: 3rem; }
+  .pie__rejilla { display: flex; align-items: center; gap: 4rem; }
+  .pie__descripcion { max-width: none; margin-top: .25rem; }
+  .pie__datos p { margin-bottom: .25rem; }
+  .pie__datos p:last-child { margin-bottom: 0; }
+  .pie__legal { margin: 0; padding: 0; border: 0; white-space: nowrap; }
 }

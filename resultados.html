@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/jpeg" href="img/logo-jg.jpg">
+
+  <title>Resultados | Taller Web</title>
+  <meta name="description" content="Antes y después de un trabajo de enderezado y pintura.">
+
+  <!-- Fuente Archivo (Google Fonts). Para cambiarla, edita también --fuente en css/estilos.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ 1. BARRA SUPERIOR FIJA ============
+       CAMBIAR: el número de WhatsApp está en wa.me/50255550187 (código de país + número, sin signos).
+       El mensaje que se escribe solo está después de "?text=". -->
+  <header class="barra">
+    <div class="contenedor barra__interior">
+      <a class="barra__marca" href="index.html">
+        <img class="barra__logo" src="img/logo-jg.jpg" width="48" height="48" alt="Logo JG, enderezado y pintura">
+        <span>Taller Web</span>
+      </a>
+
+      <nav class="barra__menu" id="menu" aria-label="Principal">
+        <a class="menu__inicio" href="index.html" aria-label="Volver al inicio">Inicio</a>
+        <a href="proceso.html">Proceso</a>
+        <a href="resultados.html" aria-current="page">Resultados</a>
+      </nav>
+
+      <a class="boton barra__whatsapp"
+         href="https://wa.me/50255550187?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20de%20carrocer%C3%ADa%20o%20pintura."
+         aria-label="Escribir por WhatsApp">
+        <span class="solo-grande">Escribir por&nbsp;</span>WhatsApp
+      </a>
+
+      <button class="barra__boton-menu" type="button" aria-expanded="false"
+              aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ 5. ANTES Y DESPUÉS ============ -->
+    <section class="seccion" id="resultados" aria-labelledby="t-resultados">
+      <div class="contenedor">
+        <div class="revelar">
+          <h2 class="titulo-seccion" id="t-resultados">Resultados</h2>
+          <p class="intro">Así llegó un carro y así quedó después del trabajo.</p>
+        </div>
+
+        <div class="resultados__rejilla" data-plegable="resultados">
+          <figure class="resultado revelar">
+            <p class="resultado__etiqueta">Antes</p>
+            <img src="img/preparacion-capo-01.jpg" width="399" height="501" loading="lazy"
+                 alt="Cofre de un carro rojo con la pintura vieja y desgastada, antes de la reparación">
+            <figcaption class="resultado__pie">Pintura desgastada y capa de pintura vieja levantada en el cofre.</figcaption>
+          </figure>
+
+          <!-- CAMBIAR FOTO: este recuadro es un espacio vacío. Cuando tengas la foto real del "después",
+               cámbialo por: <img src="img/tu-foto.jpg" width="399" height="501" loading="lazy" alt="..."> -->
+          <figure class="resultado revelar">
+            <p class="resultado__etiqueta">Después</p>
+            <div class="espacio-foto">Aquí va la foto del carro terminado.</div>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. PIE DE PÁGINA ============ -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div>
+          <p class="pie__marca">Taller Web</p>
+          <p class="pie__descripcion">Enderezado y pintura de carros en Ciudad de Guatemala.</p>
+        </div>
+        <div class="pie__datos">
+          <p>Teléfono: <a href="tel:+50225550142">(+502) 2555-0142</a></p>
+          <p>WhatsApp: <a href="https://wa.me/50255550187">(+502) 5555-0187</a></p>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <p>© 2026 Taller Web</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/jpeg" href="img/logo-jg.jpg">
+
+  <title>Pide tu cotización | Taller Web</title>
+  <meta name="description" content="Pide tu cotización por WhatsApp para enderezado, pintura, retoques, igualación de color o pulido.">
+
+  <!-- Fuente Archivo (Google Fonts). Para cambiarla, edita también --fuente en css/estilos.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ 1. BARRA SUPERIOR FIJA ============
+       CAMBIAR: el número de WhatsApp está en wa.me/50255550187 (código de país + número, sin signos).
+       El mensaje que se escribe solo está después de "?text=". -->
+  <header class="barra">
+    <div class="contenedor barra__interior">
+      <a class="barra__marca" href="index.html">
+        <img class="barra__logo" src="img/logo-jg.jpg" width="48" height="48" alt="Logo JG, enderezado y pintura">
+        <span>Taller Web</span>
+      </a>
+
+      <nav class="barra__menu" id="menu" aria-label="Principal">
+        <a class="menu__inicio" href="index.html" aria-label="Volver al inicio">Inicio</a>
+        <a href="proceso.html">Proceso</a>
+        <a href="resultados.html">Resultados</a>
+      </nav>
+
+      <a class="boton barra__whatsapp"
+         href="https://wa.me/50255550187?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20de%20carrocer%C3%ADa%20o%20pintura."
+         aria-label="Escribir por WhatsApp">
+        <span class="solo-grande">Escribir por&nbsp;</span>WhatsApp
+      </a>
+
+      <button class="barra__boton-menu" type="button" aria-expanded="false"
+              aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ 9. COTIZACIÓN ============ -->
+    <section class="seccion oscuro" id="cotizar" aria-labelledby="t-cotizar">
+      <div class="contenedor cotizar__rejilla">
+        <div class="revelar">
+          <h2 class="titulo-seccion" id="t-cotizar">Pide tu cotización</h2>
+          <p class="intro">Cuéntanos qué necesita tu carro. Te damos la cotización por escrito antes de empezar.</p>
+          <p class="apoyo__foto">Si puedes, manda una foto del golpe por <a href="https://wa.me/50255550187?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20de%20carrocer%C3%ADa%20o%20pintura.">WhatsApp</a>. Ayuda a cotizar con más detalle.</p>
+        </div>
+
+        <!-- Este formulario no guarda datos: js/main.js arma el mensaje y abre WhatsApp -->
+        <form class="formulario revelar" id="form-cotizar" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono o WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel" required>
+          </div>
+          <div class="campo">
+            <label for="trabajo">Tipo de trabajo</label>
+            <select id="trabajo" name="trabajo">
+              <option>Enderezado de carrocería</option>
+              <option>Pintura completa</option>
+              <option>Retoques y pintura de piezas</option>
+              <option>Igualación de color</option>
+              <option>Pulido</option>
+              <option>No estoy seguro</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="mensaje">Cuéntanos qué le pasó al carro (opcional)</label>
+            <textarea id="mensaje" name="mensaje"></textarea>
+          </div>
+
+          <p class="formulario__error" id="error-form" role="alert"></p>
+          <button class="boton boton--principal" type="submit">Enviar por WhatsApp</button>
+          <p class="formulario__nota">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. PIE DE PÁGINA ============ -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div>
+          <p class="pie__marca">Taller Web</p>
+          <p class="pie__descripcion">Enderezado y pintura de carros en Ciudad de Guatemala.</p>
+        </div>
+        <div class="pie__datos">
+          <p>Teléfono: <a href="tel:+50225550142">(+502) 2555-0142</a></p>
+          <p>WhatsApp: <a href="https://wa.me/50255550187">(+502) 5555-0187</a></p>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <p>© 2026 Taller Web</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</body>
+</html>
